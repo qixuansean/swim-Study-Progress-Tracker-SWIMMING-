@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eafaf1"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#09476f" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="200" height="200" rx="40" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    
+      <!-- 乌龟壳 -->
+      <ellipse cx="100" cy="105" rx="42" ry="34" fill="#2ecc71" />
+      <ellipse cx="100" cy="105" rx="34" ry="26" fill="#27ae60" />
+      <!-- 纹路 -->
+      <line x1="100" y1="79" x2="100" y2="131" stroke="#2ecc71" stroke-width="3"/>
+      <line x1="66" y1="105" x2="134" y2="105" stroke="#2ecc71" stroke-width="3"/>
+      <!-- 头 -->
+      <circle cx="146" cy="95" r="14" fill="#2ecc71"/>
+      <circle cx="150" cy="92" r="3" fill="#09476f"/>
+      <!-- 四肢 -->
+      <ellipse cx="70" cy="78" rx="8" ry="12" fill="#2ecc71" transform="rotate(-30 70 78)"/>
+      <ellipse cx="130" cy="78" rx="8" ry="12" fill="#2ecc71" transform="rotate(30 130 78)"/>
+      <ellipse cx="72" cy="130" rx="8" ry="12" fill="#2ecc71" transform="rotate(30 72 130)"/>
+      <ellipse cx="128" cy="130" rx="8" ry="12" fill="#2ecc71" transform="rotate(-30 128 130)"/>
+      <!-- 水波 -->
+      <path d="M 40 160 Q 70 150 100 160 T 160 160" stroke="#02bad6" stroke-width="4" stroke-linecap="round" fill="none"/>
+    
+  </g>
+</svg>

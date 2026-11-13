@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e3faff"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#09476f" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="200" height="200" rx="40" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    
+  <!-- 游泳小可爱头像 -->
+  <circle cx="100" cy="110" r="48" fill="#ffefd5"/>
+  <!-- 游泳帽 -->
+  <path d="M 52 100 Q 100 40 148 100 Z" fill="#02bad6"/>
+  <!-- 泳镜 -->
+  <rect x="75" y="90" width="50" height="22" rx="11" fill="#09476f"/>
+  <circle cx="90" cy="101" r="7" fill="#e3faff"/>
+  <circle cx="110" cy="101" r="7" fill="#e3faff"/>
+  <!-- 微笑脸颊 -->
+  <circle cx="76" cy="122" r="6" fill="#ff7675" opacity="0.6"/>
+  <circle cx="124" cy="122" r="6" fill="#ff7675" opacity="0.6"/>
+  <path d="M 92 125 Q 100 133 108 125" stroke="#09476f" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  </g>
+</svg>

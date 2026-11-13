@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="40" fill="#f0f9ff"/>
+  <!-- 脸部 -->
+  <circle cx="100" cy="110" r="50" fill="#ffe4e1"/>
+  <!-- 头发/泳帽 -->
+  <path d="M 50 110 Q 50 40 100 40 T 150 110" fill="#fd79a8"/>
+  <circle cx="55" cy="115" r="15" fill="#fd79a8"/> <circle cx="145" cy="115" r="15" fill="#fd79a8"/>
+  <!-- 泳镜 -->
+  <rect x="70" y="85" width="60" height="25" rx="12" fill="#2d3436"/>
+  <circle cx="85" cy="97" r="8" fill="#ffffff" opacity="0.4"/>
+  <circle cx="115" cy="97" r="8" fill="#ffffff" opacity="0.4"/>
+  <!-- 眼睛 -->
+  <circle cx="85" cy="97" r="4" fill="#09476f"/>
+  <circle cx="115" cy="97" r="4" fill="#09476f"/>
+  <!-- 腮红 -->
+  <circle cx="75" cy="125" r="8" fill="#ff7675" opacity="0.5"/>
+  <circle cx="125" cy="125" r="8" fill="#ff7675" opacity="0.5"/>
+  <!-- 嘴巴 -->
+  <path d="M 90 135 Q 100 145 110 135" stroke="#09476f" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <!-- 装饰 -->
+  <circle cx="140" cy="60" r="10" fill="#ffffff" opacity="0.3"/>
+</svg>

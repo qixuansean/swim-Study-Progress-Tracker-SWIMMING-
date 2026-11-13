@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ebfdef"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#09476f" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="200" height="200" rx="40" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    
+      <!-- 青蛙身体 -->
+      <ellipse cx="100" cy="110" rx="45" ry="36" fill="#2ecc71"/>
+      <!-- 眼睛 -->
+      <circle cx="75" cy="72" r="14" fill="#2ecc71"/>
+      <circle cx="75" cy="70" r="6" fill="#ffffff"/>
+      <circle cx="75" cy="70" r="3" fill="#09476f"/>
+      <circle cx="125" cy="72" r="14" fill="#2ecc71"/>
+      <circle cx="125" cy="70" r="6" fill="#ffffff"/>
+      <circle cx="125" cy="70" r="3" fill="#09476f"/>
+      <!-- 嘴巴笑脸 -->
+      <path d="M 85 110 Q 100 125 115 110" stroke="#1e8449" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <!-- 腮红 -->
+      <circle cx="80" cy="105" r="6" fill="#ff8383" opacity="0.6"/>
+      <circle cx="120" cy="105" r="6" fill="#ff8383" opacity="0.6"/>
+      <!-- 水波 -->
+      <path d="M 35 155 Q 65 145 100 155 T 165 155" stroke="#02bad6" stroke-width="4" stroke-linecap="round" fill="none"/>
+    
+  </g>
+</svg>

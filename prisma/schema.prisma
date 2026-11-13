@@ -1,0 +1,301 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  PARENT
+  TEACHER
+  ADMIN
+}
+
+enum AccountStatus {
+  ACTIVE
+  DISABLED
+}
+
+enum SkillStatus {
+  NOT_STARTED
+  LEARNING
+  MASTERED
+}
+
+enum LevelRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum AuditAction {
+  LEVEL_CHANGE
+  TEACHER_REASSIGN
+  TEACHER_UPDATE
+  LESSON_EDIT
+  ACCOUNT_DISABLE
+  STUDENT_CREATE
+  STUDENT_UPDATE
+  STUDENT_DISABLE
+  PARENT_LINK
+  PARENT_UNLINK
+  PARENT_UPDATE
+  LEVEL_REQUEST_APPROVE
+  LEVEL_REQUEST_REJECT
+}
+
+model User {
+  id            String        @id @default(cuid())
+  email         String        @unique
+  passwordHash  String
+  role          Role
+  status        AccountStatus @default(ACTIVE)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  parent        Parent?
+  teacher       Teacher?
+  auditLogs     AuditLog[]    @relation("AuditActor")
+  passwordResetTokens PasswordResetToken[]
+
+  @@map("users")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@map("password_reset_tokens")
+}
+
+model Parent {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  fullName    String
+  phone       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  children    ParentStudent[]
+
+  @@map("parents")
+}
+
+model Teacher {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  fullName    String
+  phone       String?
+  bio         String?
+  minLevelOrder Int?     // 可教最低等级 order，null 表示不限
+  maxLevelOrder Int?     // 可教最高等级 order，null 表示不限
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  assignments StudentTeacherAssignment[]
+  lessons     LessonRecord[]
+
+  @@map("teachers")
+}
+
+model ParentStudent {
+  id         String   @id @default(cuid())
+  parentId   String
+  parent     Parent   @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  studentId  String
+  student    Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@unique([parentId, studentId])
+  @@map("parent_students")
+}
+
+model Student {
+  id            String        @id @default(cuid())
+  fullName      String
+  nickname      String?
+  avatarUrl     String?
+  birthDate     DateTime?
+  gender        String?
+  status        AccountStatus @default(ACTIVE)
+  remainingClasses Int        @default(20)
+
+  currentLevelId String?
+  currentLevel   Level?       @relation(fields: [currentLevelId], references: [id])
+
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  parents       ParentStudent[]
+  assignments   StudentTeacherAssignment[]
+  lessons       LessonRecord[]
+  skillProgress StudentSkillProgress[]
+  levelHistory  LevelHistory[]
+  levelRequests LevelChangeRequest[]
+
+  @@map("students")
+}
+
+model StudentTeacherAssignment {
+  id         String   @id @default(cuid())
+  studentId  String
+  student    Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  teacherId  String
+  teacher    Teacher  @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  isPrimary  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  endedAt    DateTime?
+
+  @@index([studentId, endedAt])
+  @@index([teacherId, endedAt])
+  @@map("student_teacher_assignments")
+}
+
+model Level {
+  id           String   @id @default(cuid())
+  order        Int      @unique
+  animalName   String
+  englishName  String
+  emoji        String
+  imageUrl     String?
+  stageGoal    String
+  learningGoal String?
+  upgradeRule  String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  students            Student[]
+  skills              Skill[]
+  levelHistoryFrom    LevelHistory[]        @relation("LevelHistoryFrom")
+  levelHistoryTo      LevelHistory[]        @relation("LevelHistoryTo")
+  levelRequestsFrom   LevelChangeRequest[]  @relation("LevelRequestFrom")
+  levelRequestsTo     LevelChangeRequest[]  @relation("LevelRequestTo")
+
+  @@map("levels")
+}
+
+model Skill {
+  id          String   @id @default(cuid())
+  levelId     String
+  level       Level    @relation(fields: [levelId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  progress    StudentSkillProgress[]
+
+  @@index([levelId])
+  @@map("skills")
+}
+
+model StudentSkillProgress {
+  id         String      @id @default(cuid())
+  studentId  String
+  student    Student     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  skillId    String
+  skill      Skill       @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  status     SkillStatus @default(NOT_STARTED)
+  updatedAt  DateTime    @updatedAt
+  updatedBy  String?
+
+  @@unique([studentId, skillId])
+  @@map("student_skill_progress")
+}
+
+model LevelHistory {
+  id            String   @id @default(cuid())
+  studentId     String
+  student       Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  fromLevelId   String?
+  fromLevel     Level?   @relation("LevelHistoryFrom", fields: [fromLevelId], references: [id])
+  toLevelId     String
+  toLevel       Level    @relation("LevelHistoryTo",   fields: [toLevelId],   references: [id])
+  changedBy     String
+  reason        String?
+  createdAt     DateTime @default(now())
+
+  @@index([studentId])
+  @@map("level_history")
+}
+
+model LevelChangeRequest {
+  id            String             @id @default(cuid())
+  studentId     String
+  student       Student            @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  fromLevelId   String?
+  fromLevel     Level?             @relation("LevelRequestFrom", fields: [fromLevelId], references: [id])
+  toLevelId     String
+  toLevel       Level              @relation("LevelRequestTo",   fields: [toLevelId],   references: [id])
+  requestedBy   String
+  status        LevelRequestStatus @default(PENDING)
+  note          String?
+  reviewedBy    String?
+  reviewNote    String?
+  reviewedAt    DateTime?
+  createdAt     DateTime           @default(now())
+
+  @@index([studentId])
+  @@index([status])
+  @@map("level_change_requests")
+}
+
+model LessonRecord {
+  id                String   @id @default(cuid())
+  studentId         String
+  student           Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  teacherId         String
+  teacher           Teacher  @relation(fields: [teacherId], references: [id])
+
+  lessonDate        DateTime
+  content           String
+  attendance        String   @default("PRESENT") // PRESENT | ABSENT | LEAVE
+  verifiedByBiometric Boolean @default(false)
+  masteredSkills    String?
+  needImprove       String?
+  teacherComment    String?
+  nextGoal          String?
+  learningStatus    String?
+
+  startTime     String?
+  endTime       String?
+  incidentNote  String?
+
+  createdAt         DateTime @default(now())
+  createdBy         String
+  updatedAt         DateTime @updatedAt
+  updatedBy         String?
+
+  @@index([studentId, lessonDate])
+  @@index([teacherId])
+  @@map("lesson_records")
+}
+
+model AuditLog {
+  id          String      @id @default(cuid())
+  actorId     String
+  actor       User        @relation("AuditActor", fields: [actorId], references: [id])
+  action      AuditAction
+  targetType  String
+  targetId    String
+  detail      Json?
+  createdAt   DateTime    @default(now())
+
+  @@index([actorId])
+  @@index([targetType, targetId])
+  @@index([action])
+  @@map("audit_logs")
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#fffbee"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#09476f" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="200" height="200" rx="40" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    
+      <!-- 小鸭身体 -->
+      <ellipse cx="105" cy="110" rx="42" ry="32" fill="#f1c40f"/>
+      <!-- 头部 -->
+      <circle cx="75" cy="85" r="24" fill="#f1c40f"/>
+      <!-- 眼睛 -->
+      <circle cx="68" cy="80" r="3.5" fill="#09476f"/>
+      <!-- 嘴巴 -->
+      <path d="M 45 86 Q 58 82 55 92 Z" fill="#e67e22"/>
+      <!-- 翅膀 -->
+      <ellipse cx="100" cy="105" rx="14" ry="8" fill="#d4ac0d" transform="rotate(20 100 105)"/>
+      <!-- 水波 -->
+      <path d="M 35 150 Q 70 140 105 150 T 175 150" stroke="#02bad6" stroke-width="4" stroke-linecap="round" fill="none"/>
+    
+  </g>
+</svg>

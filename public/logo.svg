@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Swimming Learning Platform">
+  <rect width="64" height="64" rx="16" fill="#09476F"/>
+  <circle cx="42" cy="20" r="6" fill="#E3FAFF"/>
+  <path d="M16 29l13-7 9 8 7-3" stroke="#E3FAFF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8 42c6-5 12-5 18 0s12 5 18 0 10-4 12-2" stroke="#02BAD6" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M8 51c6-5 12-5 18 0s12 5 18 0 10-4 12-2" stroke="#02BAD6" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
+</svg>

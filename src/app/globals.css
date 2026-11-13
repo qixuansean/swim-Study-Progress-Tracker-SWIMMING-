@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #e3faff;
+  --foreground: #09476f;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+  /* 适配刘海屏 / 折叠屏 / 圆角屏安全区域 */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* 触控友好：保证按钮/链接在手机上可点 */
+@media (max-width: 640px) {
+  button,
+  a,
+  select,
+  input[type="date"],
+  input[type="time"] {
+    min-height: 2.25rem;
+  }
+}

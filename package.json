@@ -1,0 +1,49 @@
+{
+  "name": "swim",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate --schema=prisma/schema.sqlite.prisma && next build",
+    "build:android": "npm run build && npm run cap:shell && npx cap sync android",
+    "cap:shell": "node scripts/capacitor-shell.mjs",
+    "cap:sync": "npm run cap:shell && npx cap sync",
+    "start": "next start",
+    "serve:lan": "next start -H 0.0.0.0 -p 3000",
+    "lint": "next lint",
+    "db:local:push": "prisma generate --schema=prisma/schema.sqlite.prisma && prisma db push --schema=prisma/schema.sqlite.prisma",
+    "db:local:generate": "prisma generate --schema=prisma/schema.sqlite.prisma",
+    "db:local:studio": "prisma studio --schema=prisma/schema.sqlite.prisma",
+    "db:local:seed": "prisma generate --schema=prisma/schema.sqlite.prisma && tsx prisma/seed.ts"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.0",
+    "@capacitor/core": "^8.6.0",
+    "@prisma/client": "^5.22.0",
+    "bcryptjs": "^2.4.3",
+    "next": "14.2.15",
+    "next-auth": "^4.24.10",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.0",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20.16.11",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.20",
+    "cross-env": "^10.1.0",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "14.2.15",
+    "postcss": "^8.4.47",
+    "prisma": "^5.22.0",
+    "tailwindcss": "^3.4.13",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3"
+  }
+}
